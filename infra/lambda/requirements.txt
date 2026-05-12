@@ -1,1 +1,6 @@
-# TODO
+pydantic==2.6.0
+pydantic-settings==2.2.0
+httpx==0.27.0
+boto3==1.34.0
+tenacity==8.2.3
+structlog==24.1.0
