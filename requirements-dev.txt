@@ -1,0 +1,9 @@
+pytest==8.1.0
+pytest-asyncio==0.23.6
+pytest-mock==3.12.0
+moto[s3,lambda,sns,cloudwatch]==5.0.3
+localstack==3.3.0
+faker==24.3.0
+ruff==0.3.4
+mypy==1.9.0
+pre-commit==3.7.0
