@@ -1,5 +1,6 @@
 """Unit tests for storage/paths.py key builders."""
 
+import pytest
 from datetime import datetime, timezone
 
 from ingestion.schemas import RedditPost, ScoredPost, SentimentLabel, PriceSnapshot
@@ -127,3 +128,19 @@ def test_scored_post_s3_key_zero_padded_month_and_day():
 
     assert "month=01" in key, f"Expected zero-padded month in: {key}"
     assert "day=05" in key, f"Expected zero-padded day in: {key}"
+
+
+# ---------------------------------------------------------------------------
+# 6. Invalid coin_symbol raises ValueError in key builders
+# ---------------------------------------------------------------------------
+
+def test_invalid_coin_symbol_raises():
+    post = RedditPost(
+        post_id="abc123", title="test", body=None, author="user",
+        subreddit="Bitcoin", score=100, num_comments=5,
+        created_utc=datetime(2025, 1, 5, 12, 0, 0, tzinfo=timezone.utc),
+        url="https://example.com",
+        coin_symbol="BTC/../evil"
+    )
+    with pytest.raises(ValueError, match="Invalid coin_symbol"):
+        raw_post_s3_key(post)

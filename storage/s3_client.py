@@ -42,6 +42,13 @@ class S3Client:
     def ensure_bucket(self, bucket: str) -> None:
         try:
             self._client.head_bucket(Bucket=bucket)
-        except ClientError:
-            self._client.create_bucket(Bucket=bucket)
-            log.info("s3.bucket_created", bucket=bucket)
+        except ClientError as e:
+            if e.response["Error"]["Code"] not in ("404", "NoSuchBucket"):
+                raise
+            try:
+                self._client.create_bucket(Bucket=bucket)
+                log.info("s3.bucket_created", bucket=bucket)
+            except ClientError as create_err:
+                if create_err.response["Error"]["Code"] not in ("BucketAlreadyExists", "BucketAlreadyOwnedByYou"):
+                    raise
+                log.debug("s3.bucket_already_exists", bucket=bucket)
