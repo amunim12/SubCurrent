@@ -129,3 +129,47 @@ def test_scored_post_missing_model_version_raises():
     del kwargs["model_version"]
     with pytest.raises(ValidationError):
         ScoredPost(**kwargs)
+
+
+# ---------------------------------------------------------------------------
+# 8. Validator: num_comments must be non-negative (>= 0)
+# ---------------------------------------------------------------------------
+
+def test_reddit_post_num_comments_negative_raises():
+    kwargs = _base_post_kwargs()
+    kwargs["num_comments"] = -1
+    with pytest.raises(ValidationError):
+        RedditPost(**kwargs)
+
+
+# ---------------------------------------------------------------------------
+# 9. Validator: sentiment_score must be between -1.0 and 1.0 (inclusive)
+# ---------------------------------------------------------------------------
+
+def test_scored_post_sentiment_score_too_high_raises():
+    kwargs = _scored_post_kwargs()
+    kwargs["sentiment_score"] = 2.5
+    with pytest.raises(ValidationError):
+        ScoredPost(**kwargs)
+
+
+def test_scored_post_sentiment_score_too_low_raises():
+    kwargs = _scored_post_kwargs()
+    kwargs["sentiment_score"] = -1.5
+    with pytest.raises(ValidationError):
+        ScoredPost(**kwargs)
+
+
+# ---------------------------------------------------------------------------
+# 10. Validator: price_usd must be non-negative (>= 0)
+# ---------------------------------------------------------------------------
+
+def test_price_snapshot_price_usd_negative_raises():
+    with pytest.raises(ValidationError):
+        PriceSnapshot(
+            coin_symbol="BTC",
+            price_usd=-100,
+            market_cap_usd=1_000_000_000.0,
+            volume_24h_usd=1_000_000.0,
+            price_change_24h_pct=0.0,
+        )
