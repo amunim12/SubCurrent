@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.log
+localstack_data/
+ollama_models/
+.worktrees/
